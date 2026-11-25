@@ -1,4 +1,4 @@
-**[CoCAD user guide](Home)**
+**[CgeoCAD user guide](Home)**
 
 **Start**
 
@@ -10,7 +10,17 @@
 **Look at the model**
 
 - [Parts](Parts)
+- [Parts list](Parts-list)
+- [Units](Units)
 - [Render](Render)
+
+**Furniture**
+
+- [Plugins](Plugins)
+- [Slotted angle](Slotted-angle)
+- [Cabinet](Cabinet)
+- [Sheet cutting](Sheet-cutting)
+- [Prices](Prices)
 
 **Print**
 
@@ -18,6 +28,10 @@
 - [Prepare a model for printing](Prepare-a-model-for-printing)
 - [Export](Export)
 - [Multicolor prints](Multicolor-prints)
+
+**Projects**
+
+- [Projects](Projects)
 
 **More**
 
@@ -32,8 +46,10 @@
 
 - [Command line](Command-line)
 - [MCP reference](MCP-reference)
-- [Write models for CoCAD](Write-models-for-CoCAD)
+- [Write models for CgeoCAD](Write-models-for-CgeoCAD)
+- [Library](Library)
 - [Model definition](Model-definition)
-- [How CoCAD finds the parts](How-CoCAD-finds-the-parts)
+- [Project file](Project-file)
+- [How CgeoCAD finds the parts](How-CgeoCAD-finds-the-parts)
 - [OpenSCAD engine and files](OpenSCAD-engine-and-files)
 - [Build from source](Build-from-source)

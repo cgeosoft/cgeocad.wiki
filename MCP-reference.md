@@ -2,7 +2,7 @@
 
 *Advanced topic. This page is for technical readers. For a simple introduction, see [AI assistant](AI-assistant).*
 
-CoCAD has an MCP server, so that an AI client can work with the open window. The client can read the model and its parameters, change values, see the result as an image, prepare the print plate, and run app commands.
+CgeoCAD has an MCP server, so that an AI client can work with the open window. The client can read the model and its parameters, change values, see the result as an image, prepare the print plate, and run app commands.
 
 ## Setup
 
@@ -11,8 +11,8 @@ Add the server to the client. For Claude Desktop, edit `claude_desktop_config.js
 ```json
 {
   "mcpServers": {
-    "cocad": {
-      "command": "cocad",
+    "cgeocad": {
+      "command": "cgeocad",
       "args": ["mcp"]
     }
   }
@@ -22,19 +22,21 @@ Add the server to the client. For Claude Desktop, edit `claude_desktop_config.js
 For Claude Code:
 
 ```bash
-claude mcp add cocad -- "cocad" mcp
+claude mcp add cgeocad -- "cgeocad" mcp
 ```
 
 Use the full path of the binary when it is not on the `PATH` of the client:
 
-- Windows: `cocad.exe` in the folder where you unpacked the zip, with double backslashes in the JSON.
-- macOS: `CoCAD.app/Contents/MacOS/cocad` in Applications.
+- Windows: `cgeocad.exe` in the folder where you unpacked the zip, with double backslashes in the JSON.
+- macOS: `CgeoCAD.app/Contents/MacOS/cgeocad` in Applications.
 
 The step **Connect an agent** of the welcome tour shows both texts with the path of the running program.
 
+Version 0.8 had the name CoCAD and the command `cocad mcp`. That command does not exist any more: change the command to `cgeocad` and the server name to `cgeocad`.
+
 ## How it works
 
-The client starts `cocad mcp`. This process has no window. It sends each tool call to the open window, and you see the changes there. `open_model` and `new_model` start the app when it is not running.
+The client starts `cgeocad mcp`. This process has no window. It sends each tool call to the open window, and you see the changes there. `open_model` and `new_model` start the app when it is not running.
 
 ## Tools
 
@@ -56,6 +58,21 @@ The client starts `cocad mcp`. This process has no window. It sends each tool ca
 | `slice` | Slice the plate and return layers, filament, weight and a rough print time |
 | `set_view` | Change the tab, camera direction, projection, wireframe, grid, Layers view, part colors, explode, section cut and the layer of the Optimize tab. Start or stop the render of the Render tab |
 | `list_windows`, `select_window` | Choose a window when more than one is open |
+| `list_library` | List the modules of the [CgeoCAD library](Library): name, signature, text, values and an example. Needs no window |
+| `get_parts_list` | Get the [parts list](Parts-list) of the model: `{ "rows": [ { "key", "label", "size", "qty", "make", "facts" } ] }` |
+| `get_checks` | Get the checks of the model: `{ "findings": [ { "level", "code", "text", "facts" } ] }` |
+| `get_units` | Get the [units](Units) of the model: `{ "units": [ { "id", "fact", "fields": [ { "key", "type", "default", "value" } ] } ] }` |
+| `set_unit` | Set one value of a unit: `{ "unit", "key", "value" }`. The value goes to the `.yml` file and the model builds again. `null` removes the value |
+| `list_plugins` | List the [plugins](Plugins): id, name, version, library, if the model includes it, tabs and documents |
+| `list_actions` | List the actions of the plugins that the model includes: `{ "actions": [ { "plugin", "id", "title", "read_only" } ] }` |
+| `run_action` | Run an action of an included plugin: `{ "plugin", "action", "input" }`. Gives its JSON answer. For example `cut_plan` of `slotted-angle` |
+| `get_price_items` | Get the items to [price](Prices): key, description, size, needed amount, unit, currency, state and the preferred shops. `filter`: `missing` (default), `old` or `all` |
+| `propose_prices` | Propose prices for many items in one call: `{ "offers": [ { "item", "price", "currency", "pack_amount", "unit", "shop", "date", "product", "link" } ] }`. `link` is optional |
+| `set_preferred_shops` | Set the shops of the user: `{ "shops": [ { "name", "town" } ] }` |
+
+## Prompts
+
+The server has the prompts capability. The prompt `fill_prices` (title "Fill prices") gives an assistant the rules to fill the missing prices: real products only, no guess, one offer for each item with its link, and a list of the items that it did not find.
 
 ## Behavior
 
@@ -106,7 +123,7 @@ For example, this call turns on the bed chamfer, puts the part "Clip" on its bes
 
 ### Files
 
-- `export_model` writes `.stl` and `.3mf` as the window does: the plate of the Optimize tab, with all print parts in print position and the fixes that are on. A plate 3MF has one object for each print part and one build item for each copy. When print parts are too large for the print area, the reply lists them in `too_large`. They are in the file, but the printer cannot print them. The `plate` argument of CoCAD 0.7 now gives an error.
+- `export_model` writes `.stl` and `.3mf` as the window does: the plate of the Optimize tab, with all print parts in print position and the fixes that are on. A plate 3MF has one object for each print part and one build item for each copy. When print parts are too large for the print area, the reply lists them in `too_large`. They are in the file, but the printer cannot print them. The `plate` argument of version 0.7 now gives an error.
 - `export_model` writes `.step` as the model as built. When `only` of the Optimize state names a part, the STEP file has only that part.
 - `export_model` prepares the plate when it is not ready.
 - `export_model` and `save_photo` do not replace a file without `overwrite`.
@@ -118,12 +135,30 @@ For example, this call turns on the bed chamfer, puts the part "Clip" on its bes
 ### Images
 
 - `view_model` and `save_photo` put the whole model in the frame. They use the camera direction of the window, or the given `view`.
-- `view_model` and `save_photo` show the model as built, with the part colors, the explode and the section cut of the window, as the **Render** tab does. They do not show the reference parts. When the part colors or the explode are on and CoCAD still finds the parts, they wait for the parts, for at most 45 seconds.
+- `view_model` and `save_photo` show the model as built, with the part colors, the explode and the section cut of the window, as the **Render** tab does. They do not show the reference parts. When the part colors or the explode are on and CgeoCAD still finds the parts, they wait for the parts, for at most 45 seconds.
 - `save_photo` stops after 40 seconds and saves the samples it has.
 
 ### `slice`
 
 `slice` slices the plate of the Optimize tab, with the fixes. Given values (`layer_height`, `first_layer`, `line_width`, `walls`, `infill`, `solid_layers`, `speed`) also change the print settings of the window. The result has the layers, the path and filament length, the weight and a rough print time in minutes.
+
+### Parts list, checks and units
+
+- These tools read the marks of the [CgeoCAD library](Library) in the model. A model without marks gives empty lists and a `note`.
+- `facts` are the ids of the parts that a row or a check is about. They are the same in all three tools.
+- `value` in `get_units` is the value that the model used in the last build, as text.
+- `set_unit` checks the value against the type and the limits of the field. A bad value gives an error, and the file does not change. The `.scad` file never changes. With `"wait": true` (the default), the call returns the units after the build.
+- The tools wait for a running build, as `get_state` does.
+
+### Plugins and prices
+
+- The tools of the plugins work on the plugins that the model includes. The MCP cannot include or install a plugin. A call for a plugin that the model does not include gives an error that tells this.
+- With plugins, `get_parts_list` gives the rows of the plugins: for example the raw beams to buy in place of the single angles. `get_checks` gives the findings of the plugins too.
+- `list_library` lists the modules of the core library and of the plugins that the model of the window includes.
+- `propose_prices` writes proposals. The user accepts them in the window. A proposal never replaces a price that the user typed or locked. An offer with a different unit or currency is refused with the reason.
+- The price tools need the price list plugin in the model.
+
+An AI assistant can design a model this way: read `list_library`, write the `.scad` file with its own file tools, call `build`, then read `get_parts_list`, `get_checks` and `view_model`.
 
 ### `set_view`: tab and layer
 
@@ -167,4 +202,4 @@ The server is on by default. To turn it on or off, use **MCP server** in **File 
 
 ## Analytics
 
-If usage analytics are on, `open_model`, `new_model` and a `set_view` call that changes the `mode` send events. The other tools send no event. The `cocad mcp` process itself sends nothing. See [Privacy](Privacy#when-an-ai-assistant-is-connected).
+If usage analytics are on, `open_model`, `new_model` and a `set_view` call that changes the `mode` send events. The other tools send no event. The `cgeocad mcp` process itself sends nothing. See [Privacy](Privacy#when-an-ai-assistant-is-connected).
