@@ -16,7 +16,9 @@ The connection uses MCP (Model Context Protocol). MCP is a standard that lets an
 - Slice the plate and read the estimate.
 - Export the plate as STL and 3MF files, export STEP files, and save photos.
 - Load and save parameter sets.
-- Open a different `.scad` file.
+- Open a different `.scad` file or a project.
+- In a project: list the objects, add a model, a mesh or a box, change the values of an object, move or turn it, remove it from the project, and show another scene. The changes go to the working copy of the project. You save them with **File > Save project**.
+- Change the shape of an object with [sculpt steps](Sculpt), for example "give the roof a mushroom shape". The steps stay in the project and run again after each change of the parameters, without the assistant.
 
 A message in the 3D view names each change that the assistant makes.
 
@@ -24,16 +26,20 @@ A message in the 3D view names each change that the assistant makes.
 
 - It cannot delete a file or a parameter set.
 - It does not replace a file that exists, unless it asks for that explicitly.
-- It can open and make only `.scad` files, and it can save photos only as `.png` files.
+- It can open only `.scad` and `.cgeocad` files, it can make only `.scad` files, and it can save photos only as `.png` files.
+- It does not save the project file. A removed object comes back with **File > Discard changes…**, until you save.
 - It makes a new model only in a file that does not exist.
+- It cannot include a plugin. When a step needs the plugin Sculpt, you click **Include** in the window.
 
 ## Connect an assistant
 
-The easiest way is the welcome tour, because it shows the text with the correct path for your computer:
+The easiest way is **File > Settings** (or the gear in the left strip), on the **MCP server** page. It shows the steps and **Copy** buttons with the correct path of CgeoCAD for your computer:
 
-1. In CgeoCAD, click **Connect an agent** on the start page. Or open **Help > Welcome tour** and go to the step **Connect an agent**.
-2. Click **Copy** next to the text for your client.
-3. Put the text in your client, as described below.
+1. Open **Settings** and select **MCP server** under **Connections**.
+2. Select your AI tool: **Claude Desktop**, **Claude Code**, **Cursor**, **VS Code**, **Codex**, **Gemini CLI** or **Other client**.
+3. Follow the numbered steps and click **Copy** next to the file path, the command or the settings text.
+
+You can also click **Connect an agent** on the start page (or at the end of **Help > Welcome tour**), which shows the text for Claude Desktop and Claude Code, with a button to open **Settings > MCP server** for more clients.
 
 ### Claude Desktop and other clients
 
@@ -83,9 +89,8 @@ The MCP server is on by default.
 1. Open **File > Settings**.
 2. Select the **MCP server** page.
 3. Change **Allow MCP clients**.
-4. Click **Save**.
 
-Other open CgeoCAD windows change at their next start.
+The change saves itself after a moment. Other open CgeoCAD windows change at their next start.
 
 ## Is it safe?
 

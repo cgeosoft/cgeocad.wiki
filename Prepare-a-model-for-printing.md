@@ -43,7 +43,7 @@ The **Check** card lists the problems. Click a problem to see its faces in purpl
 
 Open the **Printer** card. Select your printer in the dropdown, or type the width, depth and height of its print area. This guide uses the default, 220 × 220 × 250 mm.
 
-To set the print area for all models that you open for the first time, use **File > Settings > Printer**. See [Settings](Settings#printer).
+To set the print area for all models that you open for the first time, use **File > Settings > Plugins > Printer**. See [Settings](Settings#printer).
 
 ## 4. Turn on the print fixes
 
@@ -173,14 +173,14 @@ The base plate is 260 mm long. It does not fit the print area of 220 × 220 mm. 
 - **Dovetail**: CgeoCAD proposes a dovetail for a flat part. The tabs are in the plane of the plate, so they print flat on the bed.
 - **Clearance**: 0.20 mm, the total gap of the joint.
 - **Cut 1 at x**: 130.0 mm, the middle of the plate.
-- The two pieces: 135.0 × 80.0 × 6.0 mm and 130.0 × 80.0 × 6.0 mm. Both fit.
+- The two pieces: 135 × 80 × 6 mm and 130 × 80 × 6 mm. Both fit.
 
 ![A flat joint and a dovetail joint at x 130](https://raw.githubusercontent.com/cgeosoft/cgeocad/main/assets/guide/8-plate-split.png)
 
 Click **Split**. The plate becomes two print parts:
 
-- **Base plate 1/2**, 134.9 × 80.0 × 6.0 mm, with the tabs.
-- **Base plate 2/2**, 129.9 × 80.0 × 6.0 mm, with the sockets.
+- **Base plate 1/2**, 134.9 × 80 × 6 mm, with the tabs.
+- **Base plate 2/2**, 129.9 × 80 × 6 mm, with the sockets.
 
 Each part now fits the print area. The mouse ears make the parts a little larger on the bed. All parts together then need a little more room than 220 × 220 mm, so the label at the top left of the 3D view shows "Larger than the bed. The slicer arranges the parts." Without the mouse ears, all parts fit on the bed. See [step 7](#7-a-smaller-printer).
 

@@ -8,9 +8,9 @@ In a steel frame, the drawers, trays and cases bring their own carcass. It stand
 
 On the start page, the card **New from a template** has:
 
-- **New: Drawer cabinet**: a wood cabinet with drawers.
-- **New: Wardrobe**: a wardrobe with doors and shelves.
-- **New: Drawers in a steel frame**: a slotted angle frame with drawers in it. It uses two plugins. The model shows a notice to include the second one.
+- **Drawer cabinet**: a wood cabinet with drawers.
+- **Wardrobe**: a wardrobe with doors and shelves.
+- **Drawers in a steel frame**: a slotted angle frame with drawers in it. It uses two plugins. The model shows a notice to include the second one.
 
 ## The Cabinet card
 
@@ -22,11 +22,11 @@ Click a part of the cabinet in the 3D view. The **Cabinet** card shows below the
 - **Drawer 1 open**, **Drawer 2 open** and more: open or close one drawer in the model.
 - **Open all** and **Close all**.
 
-Each change goes to `units:` in the `.yml` file, and the model builds again. The `.scad` file does not change.
+Each change goes to `units:` in the data of the model in the project file, and the model builds again. The `.scad` file does not change.
 
 ## Checks
 
-The **Checks** card shows the problems that the plugin finds, for example a slide travel that is not known, or a drawer that has not enough room.
+The **Checks** tab shows the problems that the plugin finds, for example a slide travel that is not known, or a drawer that has not enough room.
 
 ## Parts list
 

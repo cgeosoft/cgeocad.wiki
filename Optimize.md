@@ -10,9 +10,11 @@ For a full example with pictures of each change, see [Prepare a model for printi
 
 ## Open the tab
 
-Click **Optimize** on the right, or press `O`. Press `O` again to go back to the **Model** tab. Point to the tab name to see its key.
+Click the **Optimize** icon (a print nozzle) in the tab strip at the right edge, or press `O`. Press `O` again to go back to the **Model** tab. Point to the icon to see the name of the tab and its key.
 
 When you open the tab, CgeoCAD prepares the plate. The **Plate** card shows "Preparing the plate…" and the time. For the print fixes and the splits, CgeoCAD runs OpenSCAD in the background, so this can take some seconds. CgeoCAD keeps the results of these slow steps. When you change one value, CgeoCAD makes again only the parts that the change touches. The bar at the bottom of the tab shows the time of the last run, for example "prepared in 240 ms".
+
+When you change a value after the first run, the cards do not move. A label at the top left of the 3D view shows "Preparing the plate…". The **Layers** card and the bar at the bottom show the last figures in a dim color, with a spinner in the **Layers** card, until the new figures are ready.
 
 ## Print parts
 
@@ -23,6 +25,7 @@ The rows of the **Plate** card are the print parts. CgeoCAD makes them from the 
 - The parts of a multicolor model are the colors of one object. They are one print part with the name of the model. See [Multicolor prints](Multicolor-prints).
 - Each piece of a [split](#split-a-part-that-is-too-large) part is a print part, for example "Part 1 1/2".
 - Reference parts (the parts with a `%` mark in the model) are never print parts. See [Parts](Parts#reference-parts).
+- A part with **Printable** off in the **Part** card of the **Model** tab is not a print part. It is not on the plate and not in the STL or 3MF export. See [Parts](Parts#printable-parts).
 
 ## Plate and Layers views
 
@@ -39,7 +42,7 @@ In the **Plate** view, click a part to select it. The **Plate** card marks its r
 
 The Optimize tab shows no explode and no reference parts. **Fit** and the `F` key show the full bed, and the parts that are outside it.
 
-The **Section** menu at the bottom right of the 3D view cuts the plate across the axes of the bed. The cuts that you turn on in the other tabs stay on. The plate has its own positions, at first the center of the plate. The **Layers** view shows the cut too. **Export 3MF** does not use the cut. See [Section](Parts#section).
+The **Section** menu at the top right of the 3D view cuts the plate across the axes of the bed. The cuts that you turn on in the other tabs stay on. The plate has its own positions, at first the center of the plate. The **Layers** view shows the cut too. **Export 3MF** does not use the cut. See [Section](Parts#section).
 
 ## The cards
 
@@ -83,7 +86,7 @@ A part that does not fit the print area has a red name and a split button. Click
 - The joint: **Flat**, **Pins** or **Dovetail**. CgeoCAD proposes a dovetail for a flat part (thinner than 10 mm) and pins for other parts.
 - **Clearance**: the total gap of the joint, 0.20 mm by default. Each side gets one half.
 - **Cut 1 at x**: the position of each cut, in mm. Type a value or drag the number to move the cut.
-- The size of each piece, for example "1/2: 135.0 × 80.0 × 6.0 mm". A size in red does not fit the print area.
+- The size of each piece, for example "1/2: 135 × 80 × 6 mm". A size in red does not fit the print area.
 
 Click **Split** to cut the part. **Reset** goes back to the proposal. When you select a different joint, CgeoCAD finds new cut positions for it.
 
@@ -200,9 +203,11 @@ The print area of your printer for this model: width, depth and height in mm. Se
 | Creality K1C | 220 × 220 × 250 |
 | Creality Ender-3 V3 | 220 × 220 × 250 |
 
-A model that you open for the first time gets the default print area of **File > Settings > Printer**. The default is 220 × 220 × 250 mm. CgeoCAD stores the print area with the other Optimize values of the model. See [Settings](Settings#printer).
+A model that you open for the first time gets the default print area of **File > Settings > Plugins > Printer**. The default is 220 × 220 × 250 mm. CgeoCAD stores the print area with the other Optimize values of the model. See [Settings](Settings#printer).
 
 ### Print settings
+
+These are the values that your slicer uses. CgeoCAD does not write them to the exported file: set the same values in your slicer. CgeoCAD uses them for the layer preview and the estimate. **Layer height**, **First layer** and **Line width** also set the size of the print fixes, for example the height of the bed chamfer and of the brim, and the thin wall check.
 
 | Setting | Default | Meaning |
 |---|---|---|

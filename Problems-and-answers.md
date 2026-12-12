@@ -2,8 +2,11 @@
 
 ## Start and install
 
-**At the start, CgeoCAD shows "CgeoCAD needs OpenSCAD with Manifold".**
-CgeoCAD did not find an OpenSCAD development snapshot. The release 2021.01 and the `openscad` package of Debian 13 do not work with CgeoCAD. Install a development snapshot with the steps in the notice, then click **Check again**. If the snapshot is in an unusual place, click **OpenSCAD settings** and select the program. See [Install](Install#if-cgeocad-does-not-find-openscad-with-manifold).
+**At the start, CgeoCAD shows "CgeoCAD did not find OpenSCAD" or "CgeoCAD needs OpenSCAD with Manifold".**
+CgeoCAD did not find an OpenSCAD development snapshot. The release 2021.01 and the `openscad` package of Debian 13 do not work with CgeoCAD. Install a development snapshot with the steps in the notice, then click **Check again**. If the snapshot is in an unusual place, or if it is an AppImage file, click **Select the program…** and select it. See [Install](Install#if-cgeocad-does-not-find-openscad-with-manifold).
+
+**The status bar shows "Not built: OpenSCAD not found" or "Not built: OpenSCAD does not run".**
+CgeoCAD found no OpenSCAD program, or the file of the settings does not run as a program. The notice at the start has the steps and the button **Select the program…**. See [Install](Install#if-cgeocad-does-not-find-openscad-with-manifold).
 
 **The status bar shows "Not built: OpenSCAD has no Manifold".**
 The OpenSCAD program in **File > Settings > OpenSCAD** has no Manifold backend. Select a development snapshot, or clear the **Binary** field so that CgeoCAD finds the program itself.
@@ -22,10 +25,19 @@ CgeoCAD does not install updates. Download the new version from the [releases pa
 **The model takes a long time to show.**
 Make sure that **Extra arguments** in **File > Settings > OpenSCAD** has no `--backend=cgal`. See [OpenSCAD engine and files](OpenSCAD-engine-and-files).
 
-You can also turn off **Auto build** in the **Model** tab. Then the model builds only when you click **Build** or press `F5`.
+You can also turn off **Auto build** at the bottom of the **Parameters** tab. Then the model builds only when you click **Build** or press `F5`.
 
 **The model shows an error.**
-Click **Console** in the status bar, or use **View > OpenSCAD console**. The console shows the messages of OpenSCAD.
+The message in the 3D view tells the cause in short, for example "The file gear.scad has an error in line 3." or "The model uses the unknown module rack in line 12 of shelf.scad.". The status bar shows the same text. The message has two buttons: **Edit source** opens the `.scad` file in a text editor, and **Show details** shows the full text of OpenSCAD in the **Console** tab. You can also click the error in the status bar, click the **Console** tab at the bottom of the tab strip, or use **View > OpenSCAD console**.
+
+| Message | Cause |
+|---|---|
+| The file … has an error in line … | A syntax error: OpenSCAD cannot read the file from this line |
+| A check of the model stopped the build in line …: … | An `assert()` of the model failed. The text after the colon is the text of the model |
+| The model uses the unknown module … | The file calls a module or a function that it does not have. Possibly a `use` or an `include` line is missing |
+| The model cannot find the file … | The file of a `use` or an `include` line is not there |
+| The module … calls itself and does not stop | A recursion without an end |
+| The model makes no shape | The file has no 3D shape at its top level |
 
 **A model shows an error, but it is a 2D drawing.**
 CgeoCAD needs a 3D shape. A model that contains only 2D shapes, or no shape, gives an error.
@@ -55,11 +67,14 @@ That is correct. The part colors are for the view and the photo only. For a file
 **The disk button is orange.**
 The selected set has changes that are not saved. Click the button to save them.
 
-**The model has no `.yml` file.**
-CgeoCAD writes the [model definition](Model-definition) at the first save of a set.
+**My sets of version 0.9 are gone.**
+Version 0.9 kept them in a `.yml` file next to the model. This version does not read it. Copy its keys into the project file: see [Model data of version 0.9](Project-file#model-data-of-version-09). The `.yml` file stays on the disk.
 
-**A message names the `.yml` file.**
-The [model definition](Model-definition) has a problem, for example an unknown key or a part without an `id`. The message and the top of the OpenSCAD output tell what is wrong. CgeoCAD does not use that entry.
+**A message names the data of the model.**
+The data of the model in the project file has a problem, for example an unknown key or a part without an `id`. The message and the top of the OpenSCAD output tell what is wrong. CgeoCAD does not use that item. See [Project file](Project-file#problems-in-an-entry).
+
+**My changes are not in the project file.**
+CgeoCAD writes changes to a working copy. Use **File > Save project** (Ctrl+S). See [Projects](Projects#save-a-project).
 
 **Auto save does not save.**
 With **Model defaults** selected, auto save saves nothing. Select a set, or make a new one.
@@ -116,7 +131,7 @@ Use the export for your slicer. The file for PrusaSlicer does not work in OrcaSl
 **The assistant does not get an answer from CgeoCAD.**
 - Make sure that the CgeoCAD window is not minimized.
 - Make sure that **Allow MCP clients** is on in **File > Settings > MCP server**.
-- If the client cannot find `cgeocad`, use the full path of the program. The welcome tour shows it in the step **Connect an agent**.
+- If the client cannot find `cgeocad`, use the full path of the program. **Connect an agent** on the start page shows it.
 
 **The assistant says that a file exists.**
 The assistant does not replace a file by default. Tell it to overwrite the file, or give a different name.

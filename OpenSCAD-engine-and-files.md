@@ -11,7 +11,7 @@ CgeoCAD needs an OpenSCAD binary with the Manifold backend. The development snap
 - CgeoCAD runs the binary with `--version` and `--help`. The binary has Manifold when its `--help` text names the `--backend` option and `manifold`.
 - CgeoCAD adds `--backend=manifold` to each OpenSCAD run, unless **Extra arguments** has a `--backend` argument. With `--backend=cgal`, the settings page shows a warning.
 - When the binary has no Manifold, the window shows a notice with the install steps and builds no model. See [Install](Install#if-cgeocad-does-not-find-openscad-with-manifold). `cgeocad export`, `cgeocad slice`, `cgeocad photo` and `cgeocad mcp` stop with an error that shows the same steps.
-- The status bar shows the OpenSCAD version. It is red when the binary has no Manifold.
+- Point to the build state in the status bar to see the OpenSCAD version. The popup shows "No Manifold backend" in red when the binary has no Manifold.
 
 The print fixes and the splits of the [Optimize](Optimize) tab also run OpenSCAD: CgeoCAD writes a small `.scad` file that imports the part mesh and adds or cuts simple shapes. This is why CgeoCAD needs the fast Manifold backend.
 
@@ -42,7 +42,7 @@ CgeoCAD was CoCAD before version 0.9, with the folder `cocad` in the same place.
 | `last-sets` | The set that you used last for each model |
 | `models.json` | For each model: the settings of the right panel, the Optimize values (print area, fixes, the parts to print, orientation, splits), the closed parameter groups and your last parameter values (last 100 models) |
 | `mcp/` | The addresses of the open windows, for the [MCP server](MCP-reference) |
-| `examples/` | The copies of the example models |
+| `examples/` | The copies of the example projects, one folder for each project |
 | `thumbs/` | A 512 x 512 picture of the Iso view of each model, for the start page |
 | `tour_seen` | The marker of the welcome tour. Delete it to show the tour at the next start. |
 

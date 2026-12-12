@@ -6,7 +6,7 @@ The **Render** tab makes a picture of the part that looks like a studio photo, w
 
 ## Make a photo
 
-1. Click the **Render** tab on the right, or press `R`. Press `R` again to go back to the **Model** tab.
+1. Click the **Render** icon (a camera) in the tab strip at the right edge, or press `R`. Press `R` again to go back to the **Model** tab.
 2. Turn and move the view until you like it. The view dims the area outside the image frame, so you see what the photo will show.
 3. Click **Render** at the bottom of the tab. The render starts when the view rests. The image gets cleaner with time.
 4. Click **Save PNG** below **Render**. The dialog opens in the folder of your last export.
@@ -29,7 +29,7 @@ The size of the image is in the header of the **Quality** card when the card is 
 
 - **Color**: a model with two or more parts has two choices.
   - **One color**: all parts have the same color. Click one of the 8 color swatches, or click the color button for your own color.
-  - **Each part**: each part has its own color. This is the [Part colors](Parts#part-colors) switch of the **Model** tab. A list shows each part with its color. Click a row, or click a part in the view, to select that part. The swatches then set the color of the selected part. With no part selected, the swatches set the color of all parts. **Reset** gives a part its default color again. **Reset all** does this for all parts.
+  - **Each part**: each part has its own color. This is the [Part colors](Parts#part-colors) switch of the **Parts** tab. A list shows each part with its color. In a model with a [Parts list](Parts-list), equal parts have one color and one row, for example "15 × Sheet osb 8 mm". Click a row, or click a part in the view, to select that part or that row of parts. The swatches then set the color of the selected part. With no part selected, the swatches set the color of all parts. **Reset** gives a part its default color again. **Reset all** does this for all parts.
   - A model that is one solid has the swatches only.
 - **Finish**: **Matte**, **Satin** or **Gloss** plastic. The finish is the same for all parts.
 - **Print layer lines**: adds fine lines on the sides, so that the part looks 3D printed.
@@ -56,3 +56,12 @@ The photo shows the model, not the print plate of the [Optimize](Optimize) tab.
 ---
 
 **For technical readers.** The render is a path tracer. It runs on the GPU (a compute shader on Vulkan, Metal or DirectX 12) when the graphics driver is not a software renderer. If not, it uses all CPU cores. The bar at the bottom of the tab shows `GPU` or `CPU` below the sample count. If the GPU stops during a render, the render continues on the CPU. To select one, set the environment variable `CGEOCAD_RENDER` to `gpu` or `cpu` before you start CgeoCAD. One sample is one pass over all pixels of the image. `cgeocad photo` makes a photo in a terminal. It uses the CPU, or the GPU when `CGEOCAD_RENDER` is `gpu`. See [Command line](Command-line).
+
+
+## The model in the frame
+
+The frame in the 3D view shows the area of the photo. When the **Render** tab opens and a part of the model is outside the frame, CgeoCAD fits the model in the frame. **Fit** (`F`) does the same.
+
+When the model is much higher than wide and the frame is wide, the button **Portrait** shows at the top right of the frame. It swaps the width and the height of the photo and fits the model again. For a wide model in a high frame, the button is **Landscape**.
+
+A model that names its parts starts with **Each part** and without **Print layer lines**, when it has no stored settings: its parts are not one piece of plastic.

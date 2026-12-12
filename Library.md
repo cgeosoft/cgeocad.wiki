@@ -12,7 +12,7 @@ Write this line at the top of your model:
 use <cgeocad/core.scad>
 ```
 
-CgeoCAD finds the library itself. You do not install it. When a model calls a module of the library without this line, OpenSCAD ignores the module. The **Model** tab then shows a card with **Add the line**. A click writes the line at the top of the `.scad` file. This is the only change that CgeoCAD makes to the code of a model.
+CgeoCAD finds the library itself. You do not install it. When a model calls a module of the library without this line, OpenSCAD ignores the module. The **Parameters** tab then shows a card with **Add the line**. A click writes the line at the top of the `.scad` file. This is the only change that CgeoCAD makes to the code of a model.
 
 ## Modules
 
@@ -25,7 +25,7 @@ CgeoCAD finds the library itself. You do not install it. When a model calls a mo
 | `cgeocad_unit(id, fields)` | A part that you can click and change |
 | `cgeocad_value(id, key, default)` | A value of a unit |
 | `cgeocad_opening(size, mount)`, `cgeocad_opening_get(key)` | The room inside a frame or a cabinet, for the parts that fill it |
-| `cgeocad_warn(code, text)`, `cgeocad_note(code, text)` | A warning or a note in the **Checks** card |
+| `cgeocad_warn(code, text)`, `cgeocad_note(code, text)` | A warning or a note in the **Checks** tab |
 
 An example:
 
